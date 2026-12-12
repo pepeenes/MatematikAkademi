@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- DevExpress v26.2 ve sonrası en az .NET 10 ister. Bilgisayarında sadece .NET 8 varsa
+         ve DevExpress v26.1 veya daha eski kullanıyorsan burayı net8.0-windows yapabilirsin. -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>MatematikAkademi</RootNamespace>
+    <AssemblyName>MatematikAkademi</AssemblyName>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+
+    <!-- Kurduğun DevExpress sürümü ile aynı olmalı (ör. 26.1.6 veya 26.2.3).
+         "26.*" yazınca 26 serisinin en güncel sürümünü kullanır. -->
+    <DevExpressVersion>26.*</DevExpressVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DevExpress.Win.Design" Version="$(DevExpressVersion)" />
+    <!-- TargetFramework net8.0-windows yaparsan bunu 8.0.* yap -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.*" />
+  </ItemGroup>
+
+</Project>
