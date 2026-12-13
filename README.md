@@ -47,7 +47,7 @@ Kayıt ekranından yeni kullanıcı da oluşturabilirsin.
 | Gün | Tarih | Yapılacaklar | Durum |
 |---|---|---|---|
 | 1 | 12 Aralık | Proje iskeleti, veritabanı ve örnek veriler, giriş/kayıt, ana pencere, **Kısa Tarih** ve **Kullanım Alanları** | ✅ |
-| 2 | 13 Aralık | Konu anlatımları (TreeList) ve testler | ⏳ |
+| 2 | 13 Aralık | Konu anlatımları (TreeList) ve testler | ✅ |
 | 3 | 14 Aralık | Akademik paylaşımlar: blog, teorem, hipotez, çalışma | ⏳ |
 | 4 | 15 Aralık | Hakem usulü değerlendirme (RatingControl) | ⏳ |
 | 5 | 16 Aralık | Eğitimler: eğitim açma, kayıt, katılımcı listesi | ⏳ |

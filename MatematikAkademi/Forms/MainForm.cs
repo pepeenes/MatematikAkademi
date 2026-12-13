@@ -123,6 +123,8 @@ namespace MatematikAkademi.Forms
                 {
                     "history" => new HistoryModule(),
                     "usage" => new UsageAreasModule(),
+                    "lessons" => new LessonsModule(),
+                    "tests" => new TestsModule(),
                     _ => null
                 };
                 if (module == null)
