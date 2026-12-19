@@ -39,7 +39,7 @@ namespace MatematikAkademi.Modules
 
             var toolbar = Ui.Toolbar(
                 Ui.Button("+ Yeni Paylaşım", (_, _) => NewPost()),
-                Ui.Button("Oku", (_, _) => OpenPost(), 100),
+                Ui.Button("Oku / Değerlendir", (_, _) => OpenPost()),
                 Ui.Button("Düzenle", (_, _) => EditPost(), 100),
                 Ui.Button("Sil", (_, _) => DeletePost(), 80),
                 cmbType,
@@ -51,7 +51,8 @@ namespace MatematikAkademi.Modules
             Controls.Add(grid);
             Controls.Add(toolbar);
             Controls.Add(Ui.Text(
-                "Kendi blog yazılarınızı, teoremlerinizi (ifade + kanıt), hipotezlerinizi ve çalışmalarınızı paylaşın; diğer kullanıcıların paylaşımlarını okuyun."));
+                "Kendi blog yazılarınızı, teoremlerinizi (ifade + kanıt), hipotezlerinizi ve çalışmalarınızı paylaşın. " +
+                "Diğer kullanıcılar paylaşımları doğruluk, özgünlük ve açıklık ölçütlerine göre 1–5 arası puanlayıp yorum yazabilir."));
             Controls.Add(Ui.Title("Akademik Paylaşımlar"));
         }
 
