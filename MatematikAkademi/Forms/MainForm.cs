@@ -126,6 +126,7 @@ namespace MatematikAkademi.Forms
                     "lessons" => new LessonsModule(),
                     "tests" => new TestsModule(),
                     "posts" => new PostsModule(),
+                    "courses" => new CoursesModule(),
                     _ => null
                 };
                 if (module == null)
