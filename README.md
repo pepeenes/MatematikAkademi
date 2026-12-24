@@ -51,6 +51,6 @@ Kayıt ekranından yeni kullanıcı da oluşturabilirsin.
 | 3 | 14 Aralık | Akademik paylaşımlar: blog, teorem, hipotez, çalışma | ✅ |
 | 4 | 15 Aralık | Hakem usulü değerlendirme (RatingControl) | ✅ |
 | 5 | 16 Aralık | Eğitimler: eğitim açma, kayıt, katılımcı listesi | ✅ |
-| 6 | 17 Aralık | Ana sayfa paneli ve profil | ⏳ |
+| 6 | 17 Aralık | Ana sayfa paneli ve profil | ✅ |
 | 7 | 18 Aralık | DevExpress ile derleme testi, hata düzeltme, son dokunuşlar | ⏳ |
 

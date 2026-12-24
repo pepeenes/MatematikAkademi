@@ -82,7 +82,7 @@ namespace MatematikAkademi.Forms
             Controls.Add(accordion);
             Controls.Add(header);
 
-            Load += (_, _) => ShowModule("history");
+            Load += (_, _) => ShowModule("home");
         }
 
         private void BuildMenu()
@@ -121,19 +121,17 @@ namespace MatematikAkademi.Forms
             {
                 module = key switch
                 {
+                    "home" => new HomeModule(this),
                     "history" => new HistoryModule(),
                     "usage" => new UsageAreasModule(),
                     "lessons" => new LessonsModule(),
                     "tests" => new TestsModule(),
                     "posts" => new PostsModule(),
                     "courses" => new CoursesModule(),
+                    "profile" => new ProfileModule(),
                     _ => null
                 };
-                if (module == null)
-                {
-                    Ui.Info("Bu bölüm henüz geliştirme aşamasında.");
-                    return;
-                }
+                if (module == null) return;
                 module.Dock = DockStyle.Fill;
                 modules[key] = module;
             }
