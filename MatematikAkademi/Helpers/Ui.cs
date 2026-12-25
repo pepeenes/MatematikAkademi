@@ -12,7 +12,7 @@ namespace MatematikAkademi.Helpers
     /// <summary>Formlarda sık kullanılan DevExpress kontrollerini oluşturan yardımcı metotlar.</summary>
     public static class Ui
     {
-        public static readonly Font TitleFont = new("Segoe UI Semibold", 16f);
+        public static readonly Font TitleFont = new("Segoe UI Semibold", 18f);
         public static readonly Font SubTitleFont = new("Segoe UI Semibold", 12f);
         public static readonly Font ContentFont = new("Segoe UI", 11f);
 
@@ -40,6 +40,7 @@ namespace MatematikAkademi.Helpers
                 Padding = new Padding(4, 8, 4, 8)
             };
             lbl.Appearance.Font = TitleFont;
+            lbl.Appearance.ForeColor = Theme.Navy;
             lbl.Appearance.TextOptions.WordWrap = WordWrap.Wrap;
             return lbl;
         }
@@ -108,6 +109,9 @@ namespace MatematikAkademi.Helpers
             view.OptionsView.EnableAppearanceEvenRow = true;
             view.OptionsFind.AlwaysVisible = showFindPanel;
             view.FocusRectStyle = DrawFocusRectStyle.RowFocus;
+            view.RowHeight = Theme.Px(30);
+            view.Appearance.HeaderPanel.Font = new Font("Segoe UI Semibold", 9.75f);
+            view.Appearance.HeaderPanel.ForeColor = Theme.Navy;
             return grid;
         }
 
@@ -137,6 +141,36 @@ namespace MatematikAkademi.Helpers
                 }
             }
             view.BestFitColumns();
+        }
+
+        /// <summary>Başlıksız, iki satırlı (HTML) liste görünümü: bölüm ve kişi listeleri için.</summary>
+        public static GridControl ListGrid(out GridView view)
+        {
+            var grid = Grid(out view);
+            view.OptionsView.ShowColumnHeaders = false;
+            view.OptionsView.RowAutoHeight = true;
+            view.OptionsView.EnableAppearanceEvenRow = false;
+            view.OptionsView.ShowVerticalLines = DefaultBoolean.False;
+            view.OptionsSelection.EnableAppearanceHideSelection = false;
+            view.Appearance.FocusedRow.BackColor = Theme.Navy;
+            view.Appearance.FocusedRow.ForeColor = Color.White;
+            view.Appearance.SelectedRow.BackColor = Theme.Navy;
+            view.Appearance.SelectedRow.ForeColor = Color.White;
+            view.Appearance.Row.Font = new Font("Segoe UI", 10f);
+            return grid;
+        }
+
+        /// <summary>ListGrid'e veri bağlar; "Html" sütununu biçimli metin olarak gösterir.</summary>
+        public static void BindHtmlList(GridControl grid, GridView view, object data)
+        {
+            Bind(grid, view, data);
+            var col = view.Columns.ColumnByFieldName("Html");
+            if (col != null && col.ColumnEdit == null)
+            {
+                var html = new RepositoryItemHypertextLabel();
+                grid.RepositoryItems.Add(html);
+                col.ColumnEdit = html;
+            }
         }
 
         public static T FocusedRow<T>(GridView view) where T : class =>

@@ -87,4 +87,28 @@ namespace MatematikAkademi.Models
         public int Id { get; set; }
         public string Name { get; set; }
     }
+
+    public class UpcomingCourseRow
+    {
+        [Display(Name = "Eğitim")] public string Title { get; set; }
+        [Display(Name = "Eğitmen")] public string Instructor { get; set; }
+        [Display(Name = "Tarih")] public DateTime StartDate { get; set; }
+        [Display(Name = "Kontenjan")] public string Seats { get; set; }
+    }
+
+    public class OlympiadRow
+    {
+        [Display(AutoGenerateField = false)] public int Id { get; set; }
+        [Display(Name = "Kaynak")] public string Source { get; set; }
+        [Display(Name = "Problem")] public string Title { get; set; }
+        [Display(Name = "Konu")] public string Category { get; set; }
+        [Display(Name = "Zorluk")] public string Difficulty { get; set; }
+    }
+
+    /// <summary>Başlıksız listeler için: Html sütunu iki satırlı biçimli metin taşır.</summary>
+    public class ListRow
+    {
+        [Display(AutoGenerateField = false)] public int Id { get; set; }
+        [Display(Name = " ")] public string Html { get; set; }
+    }
 }

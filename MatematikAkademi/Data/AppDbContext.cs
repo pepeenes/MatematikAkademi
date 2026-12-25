@@ -18,6 +18,25 @@ namespace MatematikAkademi.Data
         public DbSet<Enrollment> Enrollments => Set<Enrollment>();
         public DbSet<HistoryEvent> HistoryEvents => Set<HistoryEvent>();
         public DbSet<UsageArea> UsageAreas => Set<UsageArea>();
+        public DbSet<OlympiadProblem> OlympiadProblems => Set<OlympiadProblem>();
+        public DbSet<UnsolvedProblem> UnsolvedProblems => Set<UnsolvedProblem>();
+        public DbSet<Mathematician> Mathematicians => Set<Mathematician>();
+
+        /// <summary>
+        /// Veritabanını oluşturur. Daha eski bir sürümle oluşturulmuş bir veritabanı varsa,
+        /// içindeki verileri silmeden yalnızca eksik tabloları ekler.
+        /// </summary>
+        public static void EnsureDatabase()
+        {
+            using var db = new AppDbContext();
+            if (db.Database.EnsureCreated()) return; // yeni veritabanı: bütün tablolar oluşturuldu
+
+            string script = db.Database.GenerateCreateScript()
+                .Replace("CREATE TABLE ", "CREATE TABLE IF NOT EXISTS ")
+                .Replace("CREATE UNIQUE INDEX ", "CREATE UNIQUE INDEX IF NOT EXISTS ")
+                .Replace("CREATE INDEX ", "CREATE INDEX IF NOT EXISTS ");
+            db.Database.ExecuteSqlRaw(script);
+        }
 
         protected override void OnConfiguring(DbContextOptionsBuilder options)
         {

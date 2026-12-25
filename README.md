@@ -47,11 +47,14 @@ Kayıt ekranından yeni kullanıcı da oluşturabilirsin.
 | Bölüm | Açıklama |
 |---|---|
 | Giriş / Kayıt | Kullanıcı kaydı, şifreler PBKDF2 (SHA-256) + tuz ile saklanır |
-| Ana Sayfa | İstatistik kutucukları, hızlı erişim, son paylaşımlar |
+| Ana Sayfa | Karşılama bandı, günün matematikçisi, simgeli hızlı erişim kartları, son paylaşımlar, yaklaşan eğitimler |
 | Matematiğin Kısa Tarihi | Babil'den Perelman'a 29 olay; dönemlere göre gruplanmış tablo + ayrıntı |
 | Kullanım Alanları | 10 alan (fizik, yapay zekâ, kriptografi, tıp, finans...) renkli kutucuklarla |
+| Ünlü Matematikçiler | 13 matematikçinin (Arşimet'ten Mirzakhani'ye) hayat hikâyesi ve katkıları; profil kartı |
+| Çözülemeyen Problemler | Riemann Hipotezi, P–NP, Goldbach, Collatz... 9 bölümlük belgesel anlatım |
 | Konu Anlatımları | 7 ana başlık, 15 alt konu; ağaç yapısında konu anlatımı |
 | Testler | 45 soru; karışık sıra, ilerleme çubuğu, sonuçta doğru cevap + açıklama, sonuç kaydı |
+| Olimpiyat Soruları | IMO ve klasik yarışma problemlerinden 10 soru; konuya göre filtre, ipucu ve adım adım çözüm |
 | Paylaşımlar | Blog / Teorem / Hipotez / Çalışma ekleme, düzenleme, silme, filtreleme, arama |
 | Değerlendirme | Doğruluk, Özgünlük, Açıklık (1-5 yıldız) + yorum; kendi paylaşımını puanlayamaz, kişi başı 1 değerlendirme |
 | Eğitimler | Eğitim açma, kontenjanlı kayıt, kayıt iptali, katılımcı listesi ve Excel'e aktarma |
@@ -63,7 +66,7 @@ Kayıt ekranından yeni kullanıcı da oluşturabilirsin.
 (gruplama, sıralama, arama paneli, satır renklendirme, Excel'e aktarma), `TreeList` (konu ağacı), `TileControl`
 (kutucuklar), `RatingControl` (yıldızlı puanlama), `XtraTabControl`, `SplitContainerControl`, `GroupControl`,
 `PanelControl`, `TextEdit`, `MemoEdit`, `ComboBoxEdit`, `LookUpEdit`, `DateEdit`, `SpinEdit`, `CheckEdit`, `RadioGroup`,
-`ProgressBarControl`, `SimpleButton`, `LabelControl`, `XtraMessageBox`, WXI teması (`UserLookAndFeel`),
+`ProgressBarControl`, `SimpleButton`, `LabelControl`, `XtraMessageBox`, `RepositoryItemHypertextLabel` (biçimli liste satırları), WXI teması (`UserLookAndFeel`),
 Türkçe arayüz için `Localizer` ve `GridLocalizer`.
 
 ---
@@ -76,14 +79,16 @@ MatematikAkademi/
 ├─ Data/
 │  ├─ Entities.cs             Tablolar (User, Topic, Post, Review, Question, TestResult, Course, Enrollment, HistoryEvent, UsageArea)
 │  ├─ AppDbContext.cs         EF Core + SQLite bağlantısı, ilişkiler ve benzersiz indeksler
-│  └─ SeedData.cs             Örnek veriler (tarih, kullanım alanları, konular, sorular, kullanıcılar...)
+│  ├─ SeedData.cs             Örnek veriler (tarih, kullanım alanları, konular, sorular, kullanıcılar...)
+│  └─ SeedContent.cs          Olimpiyat soruları, çözülemeyen problemler, ünlü matematikçiler
 ├─ Services/AuthService.cs    Giriş, kayıt, şifre özetleme, oturum (Session)
 ├─ Models/Rows.cs             Grid'lerde gösterilen satır sınıfları
 ├─ Helpers/
 │  ├─ Ui.cs                   Ortak DevExpress kontrol oluşturma metotları
-│  └─ TurkishLocalizer.cs     DevExpress yazılarının Türkçeleştirilmesi (Evet/Hayır, Ara)
+│  ├─ TurkishLocalizer.cs     DevExpress yazılarının Türkçeleştirilmesi (Evet/Hayır, Ara)
+│  └─ Theme.cs                Kurum renkleri, menü simgeleri, sayfa başlıkları
 ├─ Forms/                     Login, Register, Main, PostEdit, PostDetail, Quiz, CourseEdit, ProfileEdit, GridForm
-└─ Modules/                   Ana menüdeki sayfalar (Home, History, UsageAreas, Lessons, Tests, Posts, Courses, Profile)
+└─ Modules/                   Menüdeki 11 sayfa (Home, History, UsageAreas, Mathematicians, Unsolved, Lessons, Tests, Olympiad, Posts, Courses, Profile)
 ```
 
 **Veritabanı ilişkileri (özet)**
@@ -139,6 +144,14 @@ Deneme süresi **1 Ocak 2027**'de biter.
 * Ana sayfa ve kullanım alanları kutucuklarında üst üste binen yazılar düzeltildi
 * Kısa tarih tablosunda "Yıl" sütununun, konu ağacında konu adlarının kesilmesi giderildi
 * Değerlendirme yorumları birden çok satırda gösteriliyor; kayıtlı olunan eğitim seçiliyken de yeşil görünüyor
+
+### Arayüz
+
+Arayüz resmî bir kurum sitesi görünümünde tasarlandı: lacivert üst bant ve altın çizgi, simgeli menü (Windows'un Segoe MDL2
+simge yazı tipi), her sayfada başlık + altın çizgi + açıklama, alt bilgi şeridi ve ağırbaşlı bir renk paleti.
+
+Daha eski bir sürümle oluşturulmuş veritabanı varsa uygulama açılırken eksik tabloları verileri silmeden ekler
+(`AppDbContext.EnsureDatabase`).
 
 ## 7. Geliştirme fikirleri
 

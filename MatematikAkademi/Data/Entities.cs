@@ -249,4 +249,54 @@ namespace MatematikAkademi.Data
         public string ColorHex { get; set; }
         public int SortOrder { get; set; }
     }
+
+    /// <summary>Olimpiyat ve yarışma problemleri (ipucu + çözüm ile).</summary>
+    public class OlympiadProblem
+    {
+        public int Id { get; set; }
+        public string Title { get; set; }
+        /// <summary>Ör. "IMO 1959 · Problem 1" veya "Klasik problem"</summary>
+        public string Source { get; set; }
+        /// <summary>Sayılar Teorisi, Cebir, Geometri, Kombinatorik</summary>
+        public string Category { get; set; }
+        /// <summary>Kolay, Orta, Zor</summary>
+        public string Difficulty { get; set; }
+        public string Statement { get; set; }
+        public string Hint { get; set; }
+        public string Solution { get; set; }
+        public int SortOrder { get; set; }
+    }
+
+    /// <summary>Hâlâ çözülemeyen problemler: belgesel bölümü biçiminde anlatım.</summary>
+    public class UnsolvedProblem
+    {
+        public int Id { get; set; }
+        public string Title { get; set; }
+        /// <summary>Bölümün kısa sloganı</summary>
+        public string Tagline { get; set; }
+        public string Year { get; set; }
+        public string ProposedBy { get; set; }
+        public string Field { get; set; }
+        public string Prize { get; set; }
+        public string Status { get; set; }
+        public string Story { get; set; }
+        public string WhyItMatters { get; set; }
+        public string Progress { get; set; }
+        public int SortOrder { get; set; }
+    }
+
+    /// <summary>Ünlü matematikçiler: hayat hikâyesi ve katkıları.</summary>
+    public class Mathematician
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Years { get; set; }
+        public string Country { get; set; }
+        public string Field { get; set; }
+        /// <summary>Tek cümlelik tanıtım</summary>
+        public string Summary { get; set; }
+        public string LifeStory { get; set; }
+        public string Contributions { get; set; }
+        public int SortOrder { get; set; }
+    }
 }

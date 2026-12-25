@@ -50,10 +50,8 @@ namespace MatematikAkademi.Modules
 
             Controls.Add(grid);
             Controls.Add(toolbar);
-            Controls.Add(Ui.Text(
-                "Kendi blog yazılarınızı, teoremlerinizi (ifade + kanıt), hipotezlerinizi ve çalışmalarınızı paylaşın. " +
+            Controls.Add(Theme.PageHeader("Akademik Paylaşımlar", "Kendi blog yazılarınızı, teoremlerinizi (ifade + kanıt), hipotezlerinizi ve çalışmalarınızı paylaşın. " +
                 "Diğer kullanıcılar paylaşımları doğruluk, özgünlük ve açıklık ölçütlerine göre 1–5 arası puanlayıp yorum yazabilir."));
-            Controls.Add(Ui.Title("Akademik Paylaşımlar"));
         }
 
         /// <summary>Post varlığını grid satırına dönüştürür (Ana sayfa da kullanır).</summary>

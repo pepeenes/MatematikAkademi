@@ -36,10 +36,8 @@ namespace MatematikAkademi.Modules
             split.Panel2.Controls.Add(detail);
 
             Controls.Add(split);
-            Controls.Add(Ui.Text(
-                "Matematik; Babil ve Mısır'daki pratik hesaplardan, Antik Yunan'ın ispat geleneğine, İslam dünyasındaki cebir çalışmalarından " +
+            Controls.Add(Theme.PageHeader("Matematiğin Kısa Tarihi", "Matematik; Babil ve Mısır'daki pratik hesaplardan, Antik Yunan'ın ispat geleneğine, İslam dünyasındaki cebir çalışmalarından " +
                 "Newton ve Leibniz'in kalkülüsüne ve bilgisayar çağına uzanan binlerce yıllık bir birikimdir. Soldan bir olay seçerek ayrıntısını okuyabilirsiniz."));
-            Controls.Add(Ui.Title("Matematiğin Kısa Tarihi"));
 
             view.FocusedRowChanged += (_, _) => ShowDetail();
         }

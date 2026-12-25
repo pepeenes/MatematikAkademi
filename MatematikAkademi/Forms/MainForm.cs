@@ -8,34 +8,37 @@ using MatematikAkademi.Services;
 namespace MatematikAkademi.Forms
 {
     /// <summary>
-    /// Ana pencere: solda AccordionControl menüsü, sağda seçilen modül (XtraUserControl).
+    /// Ana pencere: üstte kurum bandı, solda simgeli AccordionControl menüsü,
+    /// ortada seçilen sayfa (XtraUserControl), altta bilgi şeridi.
     /// </summary>
     public class MainForm : XtraForm
     {
         private readonly AccordionControl accordion = new();
         private readonly PanelControl contentPanel = new();
-        private readonly LabelControl lblHeader = new();
         private readonly Dictionary<string, Control> modules = new();
 
         public bool LogoutRequested { get; private set; }
 
         public MainForm()
         {
-            Text = "Matematik Akademi";
+            Text = "Matematik Akademi — Matematik Eğitim ve Araştırma Platformu";
             StartPosition = FormStartPosition.CenterScreen;
             Size = new Size(1300, 820);
-            MinimumSize = new Size(1000, 650);
+            MinimumSize = new Size(1050, 680);
             WindowState = FormWindowState.Maximized;
 
             // ---- İçerik alanı ----
             contentPanel.Dock = DockStyle.Fill;
             contentPanel.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
-            contentPanel.Padding = new Padding(12);
+            contentPanel.Padding = new Padding(Theme.Px(20), Theme.Px(14), Theme.Px(20), Theme.Px(14));
 
             // ---- Sol menü ----
             accordion.Dock = DockStyle.Left;
-            accordion.Width = 250;
+            accordion.Width = Theme.Px(270);
             accordion.AllowItemSelection = true;
+            accordion.Appearance.Group.Normal.Font = new Font("Segoe UI Semibold", 9.5f);
+            accordion.Appearance.Group.Normal.ForeColor = Theme.Muted;
+            accordion.Appearance.Item.Normal.Font = new Font("Segoe UI", 10.5f);
             BuildMenu();
             accordion.ElementClick += (_, e) =>
             {
@@ -43,28 +46,42 @@ namespace MatematikAkademi.Forms
                     ShowModule(key);
             };
 
-            // ---- Üst başlık ----
-            var header = new PanelControl { Dock = DockStyle.Top, Height = 58, Padding = new Padding(16, 6, 12, 6) };
+            // Dock sırası: önce Fill, sonra Left, en son Top/Bottom eklenir
+            Controls.Add(contentPanel);
+            Controls.Add(accordion);
+            Controls.Add(BuildFooter());
+            Controls.Add(new Panel { Dock = DockStyle.Top, Height = Theme.Px(3), BackColor = Theme.Gold });
+            Controls.Add(BuildHeader());
 
-            lblHeader.Text = "∑  Matematik Akademi";
-            lblHeader.Dock = DockStyle.Fill;
-            lblHeader.AutoSizeMode = LabelAutoSizeMode.None;
-            lblHeader.Appearance.Font = new Font("Segoe UI Semibold", 17f);
-            lblHeader.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+            Load += (_, _) => ShowModule("home");
+        }
 
-            var u = Session.CurrentUser;
-            var lblUser = new LabelControl
+        // ---------------- Üst kurum bandı ----------------
+        private Control BuildHeader()
+        {
+            var header = new Panel
             {
-                Text = $"{u.FullName}  ({u.Title})",
-                Dock = DockStyle.Right,
-                AutoSizeMode = LabelAutoSizeMode.None,
-                Width = 320
+                Dock = DockStyle.Top,
+                Height = Theme.Px(74),
+                BackColor = Theme.Navy,
+                Padding = new Padding(Theme.Px(20), Theme.Px(10), Theme.Px(18), Theme.Px(10))
             };
-            lblUser.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
-            lblUser.Appearance.TextOptions.VAlignment = VertAlignment.Center;
-            lblUser.Padding = new Padding(0, 0, 12, 0);
 
-            var btnLogout = new SimpleButton { Text = "Çıkış Yap", Dock = DockStyle.Right, Width = 110 };
+            var logo = new LabelControl { Text = "∑", Dock = DockStyle.Left, AutoSizeMode = LabelAutoSizeMode.None, Width = Theme.Px(54) };
+            logo.Appearance.BackColor = Color.Transparent;
+            logo.Appearance.Font = new Font("Cambria", 30f, FontStyle.Bold);
+            logo.Appearance.ForeColor = Theme.Gold;
+            logo.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+
+            var titles = new Panel { Dock = DockStyle.Fill, Padding = new Padding(Theme.Px(6), Theme.Px(2), 0, 0) };
+            titles.Controls.Add(Theme.BandLabel("Matematik Eğitim ve Araştırma Platformu", 9.5f, Theme.OnDark));
+            titles.Controls.Add(Theme.BandLabel("Matematik Akademi", 17f, Color.White, bold: true));
+
+            // Sağ: kullanıcı bilgisi + çıkış
+            var right = new Panel { Dock = DockStyle.Right, Width = Theme.Px(440), Padding = new Padding(0, Theme.Px(6), 0, Theme.Px(6)) };
+
+            var btnLogout = new SimpleButton { Text = "Çıkış Yap", Dock = DockStyle.Right, Width = Theme.Px(120) };
+            btnLogout.ImageOptions.Image = Theme.Icon(Theme.IconPower, Theme.Navy, Theme.Px(16));
             btnLogout.Click += (_, _) =>
             {
                 if (!Ui.Confirm("Oturumu kapatmak istiyor musunuz?")) return;
@@ -73,18 +90,39 @@ namespace MatematikAkademi.Forms
                 Close();
             };
 
-            header.Controls.Add(lblHeader);
-            header.Controls.Add(lblUser);
-            header.Controls.Add(btnLogout);
+            var u = Session.CurrentUser;
+            var userBox = new Panel { Dock = DockStyle.Fill, Padding = new Padding(0, 0, Theme.Px(14), 0) };
+            var lblTitle = Theme.BandLabel(u.Title ?? "", 9f, Theme.OnDark);
+            lblTitle.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
+            var lblName = Theme.BandLabel(u.FullName, 11f, Color.White, bold: true);
+            lblName.Appearance.TextOptions.HAlignment = HorzAlignment.Far;
+            userBox.Controls.Add(lblTitle);
+            userBox.Controls.Add(lblName);
 
-            // Dock sırası: önce Fill, sonra Left, en son Top eklenir
-            Controls.Add(contentPanel);
-            Controls.Add(accordion);
-            Controls.Add(header);
+            right.Controls.Add(userBox);
+            right.Controls.Add(btnLogout);
 
-            Load += (_, _) => ShowModule("home");
+            header.Controls.Add(titles);
+            header.Controls.Add(right);
+            header.Controls.Add(logo);
+            return header;
         }
 
+        // ---------------- Alt bilgi şeridi ----------------
+        private static Control BuildFooter()
+        {
+            var footer = new Panel { Dock = DockStyle.Bottom, Height = Theme.Px(30), BackColor = Theme.NavyDark };
+            var lbl = Theme.BandLabel(
+                $"© {DateTime.Now.Year} Matematik Akademi   ·   Matematiğin Kullanım Alanları ve Kısa Tarihi   ·   C# WinForms + DevExpress Dönem Projesi",
+                8.5f, Theme.OnDark, dock: DockStyle.Fill);
+            lbl.AutoSizeMode = LabelAutoSizeMode.None;
+            lbl.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+            lbl.Appearance.TextOptions.VAlignment = VertAlignment.Center;
+            footer.Controls.Add(lbl);
+            return footer;
+        }
+
+        // ---------------- Menü ----------------
         private void BuildMenu()
         {
             AccordionControlElement Group(string text)
@@ -94,27 +132,36 @@ namespace MatematikAkademi.Forms
                 return g;
             }
 
-            void Item(AccordionControlElement group, string text, string key) =>
-                group.Elements.Add(new AccordionControlElement { Text = text, Style = ElementStyle.Item, Tag = key });
+            void Item(AccordionControlElement group, string text, string key, char icon)
+            {
+                var el = new AccordionControlElement { Text = text, Style = ElementStyle.Item, Tag = key };
+                el.ImageOptions.Image = Theme.Icon(icon, Theme.Navy, Theme.Px(20));
+                group.Elements.Add(el);
+            }
 
-            var gMath = Group("Matematik");
-            Item(gMath, "Ana Sayfa", "home");
-            Item(gMath, "Matematiğin Kısa Tarihi", "history");
-            Item(gMath, "Kullanım Alanları", "usage");
+            var gHome = Group("GENEL");
+            Item(gHome, "Ana Sayfa", "home", Theme.IconHome);
 
-            var gLearn = Group("Öğren");
-            Item(gLearn, "Konu Anlatımları", "lessons");
-            Item(gLearn, "Testler", "tests");
+            var gExplore = Group("KEŞFET");
+            Item(gExplore, "Matematiğin Kısa Tarihi", "history", Theme.IconHistory);
+            Item(gExplore, "Kullanım Alanları", "usage", Theme.IconGlobe);
+            Item(gExplore, "Ünlü Matematikçiler", "mathematicians", Theme.IconPeople);
+            Item(gExplore, "Çözülemeyen Problemler", "unsolved", Theme.IconVideo);
 
-            var gAcademy = Group("Akademi");
-            Item(gAcademy, "Paylaşımlar (Blog / Teorem / Hipotez)", "posts");
-            Item(gAcademy, "Eğitimler", "courses");
+            var gLearn = Group("ÖĞREN");
+            Item(gLearn, "Konu Anlatımları", "lessons", Theme.IconLibrary);
+            Item(gLearn, "Testler", "tests", Theme.IconTest);
+            Item(gLearn, "Olimpiyat Soruları", "olympiad", Theme.IconStar);
 
-            var gAccount = Group("Hesabım");
-            Item(gAccount, "Profilim", "profile");
+            var gAcademy = Group("AKADEMİ");
+            Item(gAcademy, "Akademik Paylaşımlar", "posts", Theme.IconChat);
+            Item(gAcademy, "Eğitimler", "courses", Theme.IconEducation);
+
+            var gAccount = Group("HESABIM");
+            Item(gAccount, "Profilim", "profile", Theme.IconContact);
         }
 
-        /// <summary>Modülü oluşturur (ilk seferde) ve içerik alanında gösterir.</summary>
+        /// <summary>Sayfayı oluşturur (ilk seferde) ve içerik alanında gösterir.</summary>
         public void ShowModule(string key)
         {
             if (!modules.TryGetValue(key, out var module))
@@ -124,8 +171,11 @@ namespace MatematikAkademi.Forms
                     "home" => new HomeModule(this),
                     "history" => new HistoryModule(),
                     "usage" => new UsageAreasModule(),
+                    "mathematicians" => new MathematiciansModule(),
+                    "unsolved" => new UnsolvedModule(),
                     "lessons" => new LessonsModule(),
                     "tests" => new TestsModule(),
+                    "olympiad" => new OlympiadModule(),
                     "posts" => new PostsModule(),
                     "courses" => new CoursesModule(),
                     "profile" => new ProfileModule(),
@@ -150,7 +200,7 @@ namespace MatematikAkademi.Forms
         }
     }
 
-    /// <summary>Modül her gösterildiğinde verilerini yenilemesi için.</summary>
+    /// <summary>Sayfa her gösterildiğinde verilerini yenilemesi için.</summary>
     public interface IRefreshable
     {
         void RefreshData();

@@ -37,8 +37,7 @@ namespace MatematikAkademi.Modules
             Controls.Add(groupTopics);
             Controls.Add(groupResults);
             Controls.Add(toolbar);
-            Controls.Add(Ui.Text("Bir konu seçip testi başlatın. Her test bitiminde doğru cevaplar ve açıklamaları gösterilir; sonuçlarınız kaydedilir."));
-            Controls.Add(Ui.Title("Testler"));
+            Controls.Add(Theme.PageHeader("Testler", "Bir konu seçip testi başlatın. Her test bitiminde doğru cevaplar ve açıklamaları gösterilir; sonuçlarınız kaydedilir."));
         }
 
         public void RefreshData()

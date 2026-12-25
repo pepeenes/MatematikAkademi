@@ -30,10 +30,8 @@ namespace MatematikAkademi.Modules
 
             Controls.Add(tiles);
             Controls.Add(detailGroup);
-            Controls.Add(Ui.Text(
-                "Matematik yalnızca okulda öğrenilen bir ders değil; bilimden teknolojiye, sanattan günlük yaşama kadar her yerde kullanılan ortak bir dildir. " +
+            Controls.Add(Theme.PageHeader("Matematiğin Kullanım Alanları", "Matematik yalnızca okulda öğrenilen bir ders değil; bilimden teknolojiye, sanattan günlük yaşama kadar her yerde kullanılan ortak bir dildir. " +
                 "Ayrıntılarını görmek için bir kutucuğa tıklayın."));
-            Controls.Add(Ui.Title("Matematiğin Kullanım Alanları"));
         }
 
         public void RefreshData()
@@ -49,7 +47,7 @@ namespace MatematikAkademi.Modules
 
             foreach (var a in areas)
             {
-                var color = ColorTranslator.FromHtml(a.ColorHex);
+                var color = Theme.PaletteAt(a.SortOrder);
                 var item = new TileItem { ItemSize = TileItemSize.Wide, Tag = a };
                 item.AppearanceItem.Normal.BackColor = color;
                 item.AppearanceItem.Normal.BorderColor = color;

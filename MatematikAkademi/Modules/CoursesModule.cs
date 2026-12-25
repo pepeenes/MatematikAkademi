@@ -50,10 +50,8 @@ namespace MatematikAkademi.Modules
 
             Controls.Add(grid);
             Controls.Add(toolbar);
-            Controls.Add(Ui.Text(
-                "Bilgisini paylaşmak isteyen her kullanıcı ders, seminer veya atölye açabilir. Diğer kullanıcılar kontenjan dolana kadar kayıt olabilir. " +
+            Controls.Add(Theme.PageHeader("Eğitimler", "Bilgisini paylaşmak isteyen her kullanıcı ders, seminer veya atölye açabilir. Diğer kullanıcılar kontenjan dolana kadar kayıt olabilir. " +
                 "Kayıtlı olduğunuz eğitimler yeşil renkte gösterilir."));
-            Controls.Add(Ui.Title("Eğitimler"));
         }
 
         public void RefreshData()

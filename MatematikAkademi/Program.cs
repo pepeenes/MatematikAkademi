@@ -27,9 +27,10 @@ namespace MatematikAkademi
             // Veritabanı yoksa oluştur ve örnek verilerle doldur
             try
             {
+                AppDbContext.EnsureDatabase();
                 using var db = new AppDbContext();
-                db.Database.EnsureCreated();
                 SeedData.Initialize(db);
+                SeedContent.Initialize(db);
             }
             catch (Exception ex)
             {
