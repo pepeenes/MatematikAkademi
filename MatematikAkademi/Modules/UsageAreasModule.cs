@@ -17,7 +17,7 @@ namespace MatematikAkademi.Modules
         {
             tiles.Dock = DockStyle.Fill;
             tiles.AllowDrag = false;
-            tiles.ItemSize = 110;
+            tiles.ItemSize = 125;
             tiles.Orientation = Orientation.Vertical;
             tiles.ItemClick += (_, e) =>
             {
@@ -55,7 +55,7 @@ namespace MatematikAkademi.Modules
                 item.AppearanceItem.Normal.BorderColor = color;
 
                 var title = new TileItemElement { Text = a.Name, TextAlignment = TileItemContentAlignment.TopLeft };
-                title.Appearance.Normal.Font = new Font("Segoe UI Semibold", 13f);
+                title.Appearance.Normal.Font = new Font("Segoe UI Semibold", 11.5f);
                 title.Appearance.Normal.ForeColor = Color.White;
 
                 var sub = new TileItemElement { Text = a.ShortText, TextAlignment = TileItemContentAlignment.BottomLeft };

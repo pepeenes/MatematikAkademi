@@ -23,7 +23,7 @@ namespace MatematikAkademi.Modules
         {
             chkUpcoming.Properties.Caption = "Sadece yaklaşan eğitimler";
             chkUpcoming.Checked = true;
-            chkUpcoming.Width = 190;
+            chkUpcoming.Width = 250;
             chkUpcoming.Margin = new Padding(8, 8, 4, 4);
             chkUpcoming.CheckedChanged += (_, _) => RefreshData();
 
@@ -44,7 +44,7 @@ namespace MatematikAkademi.Modules
             view.RowStyle += (_, e) =>
             {
                 if (view.GetRow(e.RowHandle) is not CourseRow r) return;
-                if (r.IsEnrolled) e.Appearance.BackColor = Color.FromArgb(220, 245, 220);
+                if (r.IsEnrolled) { e.Appearance.BackColor = Color.FromArgb(220, 245, 220); e.HighPriority = true; }
                 else if (r.EnrolledCount >= r.Capacity) e.Appearance.ForeColor = Color.Gray;
             };
 

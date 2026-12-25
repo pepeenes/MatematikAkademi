@@ -20,7 +20,7 @@ namespace MatematikAkademi.Modules
 
         public LessonsModule()
         {
-            var split = new SplitContainerControl { Dock = DockStyle.Fill, SplitterPosition = 300 };
+            var split = new SplitContainerControl { Dock = DockStyle.Fill, SplitterPosition = 400 };
 
             tree.Dock = DockStyle.Fill;
             tree.OptionsBehavior.Editable = false;

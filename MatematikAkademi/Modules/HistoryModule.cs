@@ -69,6 +69,11 @@ namespace MatematikAkademi.Modules
             view.ExpandAllGroups();
             view.BestFitColumns();
 
+            var colYear = view.Columns.ColumnByFieldName(nameof(HistoryEvent.YearText));
+            if (colYear != null) colYear.MinWidth = 110;
+            var colPerson = view.Columns.ColumnByFieldName(nameof(HistoryEvent.Person));
+            if (colPerson != null) colPerson.MinWidth = 160;
+
             // İlk veri satırını seç
             int first = view.GetVisibleRowHandle(0);
             if (view.IsGroupRow(first)) first = view.GetChildRowHandle(first, 0);

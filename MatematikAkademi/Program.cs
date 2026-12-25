@@ -1,5 +1,6 @@
 using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
+using DevExpress.XtraGrid.Localization;
 using MatematikAkademi.Data;
 using MatematikAkademi.Forms;
 using MatematikAkademi.Helpers;
@@ -18,6 +19,10 @@ namespace MatematikAkademi
             // DevExpress görünüm ayarları (WXI = Windows 11 tarzı tema)
             WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 10f);
             UserLookAndFeel.Default.SkinName = "WXI";
+
+            // DevExpress'in kendi yazılarını (Evet/Hayır, Ara...) Türkçeleştir
+            DevExpress.XtraEditors.Controls.Localizer.Active = new TurkishEditorsLocalizer();
+            GridLocalizer.Active = new TurkishGridLocalizer();
 
             // Veritabanı yoksa oluştur ve örnek verilerle doldur
             try

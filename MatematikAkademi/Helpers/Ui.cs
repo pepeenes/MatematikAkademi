@@ -1,5 +1,6 @@
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using MatematikAkademi.Data;
@@ -71,10 +72,10 @@ namespace MatematikAkademi.Helpers
             var flow = new FlowLayoutPanel
             {
                 Dock = DockStyle.Top,
-                Height = 46,
+                Height = 50,
                 Padding = new Padding(2, 4, 2, 2),
                 WrapContents = false,
-                AutoScroll = true
+                AutoScroll = false
             };
             flow.Controls.AddRange(controls);
             return flow;
@@ -106,6 +107,7 @@ namespace MatematikAkademi.Helpers
             view.OptionsSelection.EnableAppearanceFocusedCell = false;
             view.OptionsView.EnableAppearanceEvenRow = true;
             view.OptionsFind.AlwaysVisible = showFindPanel;
+            view.FocusRectStyle = DrawFocusRectStyle.RowFocus;
             return grid;
         }
 
@@ -113,15 +115,22 @@ namespace MatematikAkademi.Helpers
         public static void Bind(GridControl grid, GridView view, object data)
         {
             grid.DataSource = data;
-            if (view.Columns.Count == 0)
+            // Sütun ayarları yalnızca ilk bağlamada bir kez yapılır.
+            // (Grid sütunları kendiliğinden de oluşturabildiği için sütun sayısına değil Tag'e bakılır.)
+            if (view.Tag == null)
             {
-                view.PopulateColumns();
+                view.Tag = "init";
+                if (view.Columns.Count == 0) view.PopulateColumns();
                 foreach (DevExpress.XtraGrid.Columns.GridColumn col in view.Columns)
                 {
                     if (col.ColumnType == typeof(DateTime))
                     {
-                        col.DisplayFormat.FormatType = FormatType.DateTime;
-                        col.DisplayFormat.FormatString = "dd.MM.yyyy HH:mm";
+                        // Tarih + saat gösterimi (varsayılan tarih editörü saati gizlediği için metin editörü kullanılır)
+                        var dateText = new RepositoryItemTextEdit();
+                        dateText.DisplayFormat.FormatType = FormatType.DateTime;
+                        dateText.DisplayFormat.FormatString = "dd.MM.yyyy HH:mm";
+                        grid.RepositoryItems.Add(dateText);
+                        col.ColumnEdit = dateText;
                     }
                     if (col.FieldName == "Id" || col.FieldName.EndsWith("Id"))
                         col.Visible = false;

@@ -33,7 +33,7 @@ namespace MatematikAkademi.Modules
             cmbType.SelectedIndexChanged += (_, _) => RefreshData();
 
             chkMine.Properties.Caption = "Sadece benimkiler";
-            chkMine.Width = 150;
+            chkMine.Width = 190;
             chkMine.Margin = new Padding(8, 8, 4, 4);
             chkMine.CheckedChanged += (_, _) => RefreshData();
 

@@ -1,5 +1,6 @@
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraLayout;
@@ -159,6 +160,16 @@ namespace MatematikAkademi.Forms
                 CreatedAt = r.CreatedAt
             }).ToList();
             Ui.Bind(gridReviews, viewReviews, rows);
+
+            // Uzun yorumlar birden çok satırda görünsün
+            var colComment = viewReviews.Columns.ColumnByFieldName(nameof(ReviewRow.Comment));
+            if (colComment != null && colComment.ColumnEdit == null)
+            {
+                var memo = new RepositoryItemMemoEdit();
+                gridReviews.RepositoryItems.Add(memo);
+                colComment.ColumnEdit = memo;
+                colComment.MinWidth = 300;
+            }
 
             // Değerlendirme sekmesi: kendi paylaşımını değerlendiremez
             bool isAuthor = p.AuthorId == Session.UserId;

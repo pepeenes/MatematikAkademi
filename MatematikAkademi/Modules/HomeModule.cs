@@ -33,7 +33,7 @@ namespace MatematikAkademi.Modules
             tiles.Dock = DockStyle.Top;
             tiles.Height = 170;
             tiles.AllowDrag = false;
-            tiles.ItemSize = 120;
+            tiles.ItemSize = 150;
             tiles.Padding = new Padding(0);
             tiles.Orientation = Orientation.Horizontal;
 
@@ -97,11 +97,12 @@ namespace MatematikAkademi.Modules
             item.AppearanceItem.Normal.BackColor = ColorTranslator.FromHtml(color);
             item.AppearanceItem.Normal.BorderColor = ColorTranslator.FromHtml(color);
 
-            var number = new TileItemElement { Text = value.ToString(), TextAlignment = TileItemContentAlignment.MiddleCenter };
-            number.Appearance.Normal.Font = new Font("Segoe UI Light", 28f);
+            var number = new TileItemElement { Text = value.ToString(), TextAlignment = TileItemContentAlignment.TopLeft };
+            number.Appearance.Normal.Font = new Font("Segoe UI Light", 24f);
             number.Appearance.Normal.ForeColor = Color.White;
 
-            var text = new TileItemElement { Text = caption, TextAlignment = TileItemContentAlignment.BottomCenter };
+            var text = new TileItemElement { Text = caption, TextAlignment = TileItemContentAlignment.BottomLeft };
+            text.Appearance.Normal.Font = new Font("Segoe UI", 9.5f);
             text.Appearance.Normal.ForeColor = Color.White;
 
             item.Elements.Add(number);
